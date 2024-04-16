@@ -71,10 +71,7 @@ func validateConfigurations(c config.Configurations) {
 }
 
 func isEmpty(value string) bool {
-	if len(strings.TrimSpace(value)) == 0 {
-		return true
-	}
-	return false
+	return len(strings.TrimSpace(value)) == 0
 }
 
 func loadConfig(configFile string) *config.Configurations {
