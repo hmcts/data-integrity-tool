@@ -12,13 +12,13 @@ period:
   startTime: "2022-01-01T07:00:00.000" # considered GMT
   endTime:   "2022-01-31T23:20:59.000"
 worker:
-  pool: 30 # Number of worker threads in the pool
+  pool: 10 # Number of worker threads in the pool
 rule:
-  active: "staticfieldchange,arrayfieldchange,fieldchangecount"  # Active rules for event comparison
+  active: "staticfieldchange,arrayfieldchange"  # Active rules for event comparison
 scan:
   jurisdiction: BEFTA_JURISDICTION_3  # Jurisdiction for scanning
   caseType: BEFTA_CASETYPE_3_1 # Case type for scanning
-  caseId:
+  caseId: # Target caseIds
   maxEventProcessCount: 3000
   batchSize: 30
   concurrent:
@@ -33,4 +33,4 @@ scan:
     includeNoChange: false
 log:
   level: info
-  type: out # Log output type can be out or file
+  type: file # Log output type can be out or file
