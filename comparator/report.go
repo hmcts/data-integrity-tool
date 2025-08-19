@@ -125,6 +125,9 @@ func stripBytes(value string) string {
 	data = bytes.Replace(data, []byte{0xe2, 0x27, 0x20}, []byte{}, -1)
 	data = bytes.Replace(data, []byte{0xe2, 0x80, 0x27}, []byte{}, -1)
 	data = bytes.Replace(data, []byte{0xc2, 0x27}, []byte{}, -1)
+	data = bytes.Replace(data, []byte{0xc3, 0x27}, []byte{}, -1)
+	data = bytes.Replace(data, []byte{0xc4, 0x27}, []byte{}, -1)
+	data = bytes.Replace(data, []byte{0xef, 0x27, 0x20}, []byte{}, -1)
 
 	return string(data)
 }
